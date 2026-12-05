@@ -1,0 +1,19 @@
+
+import { createRoot } from 'react-dom/client'
+import './index.css'
+
+import { Provider } from 'react-redux'
+
+import AppRoute from './app/routes/AppRoute.jsx'
+import Login from './features/auth/ui/pages/login.jsx'
+import { store } from './app/store.jsx'
+
+createRoot(document.getElementById('root')).render(
+  
+    <Provider store={store}>
+
+        <AppRoute/>
+    </Provider>
+   
+
+)
