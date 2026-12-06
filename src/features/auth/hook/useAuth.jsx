@@ -1,9 +1,23 @@
-import React, { useState } from "react";
+import React from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate} from 'react-router'
-import { LoginApi } from "../state/authAction";
+import { loginLocal } from "../state/authAction";
 import {useDispatch} from 'react-redux'
-import apiInstance from "../../../config/apiInstance";
+
+const getRegisteredUsers = () => {
+  const savedUsers = localStorage.getItem("authUsers");
+  if (savedUsers) return JSON.parse(savedUsers);
+
+  const legacyData = localStorage.getItem("authUser");
+  if (!legacyData) return [];
+
+  const parsedLegacyData = JSON.parse(legacyData);
+  if (!Array.isArray(parsedLegacyData)) return [];
+
+  localStorage.setItem("authUsers", JSON.stringify(parsedLegacyData));
+  localStorage.removeItem("authUser");
+  return parsedLegacyData;
+};
 
 const useAuth = () => {
 
@@ -13,21 +27,32 @@ const useAuth = () => {
     register,
     handleSubmit,
     watch,
+    reset,
     formState: { errors, isSubmitting },
   } = useForm();
 
   let Navigate = useNavigate();
 
 
-
 const submitLogin = (data) => {
-  dispatch(LoginApi(data))
+  const users = getRegisteredUsers();
+  const exist = users.find((elem)=>{
+    return elem.name === data.username && elem.email === data.email;
+  });
+
+  if(!exist){
+    return alert("Unauthorized user!")
+  }
+  alert("Logged in successfully.")
+  dispatch(loginLocal(exist))
   };
 
    const submitRegister = async (data)=>{
-    let res = await apiInstance.post('/auth/register',data)
-    console.log(res)
-    //console.log(data)
+    const users = getRegisteredUsers();
+    localStorage.setItem("authUsers", JSON.stringify([...users, data]));
+
+    alert("Registered successfully!")
+    reset()
    }
 
   return{

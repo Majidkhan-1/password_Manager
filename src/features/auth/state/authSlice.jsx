@@ -1,5 +1,5 @@
 import {createSlice} from '@reduxjs/toolkit'
-import { currentLoggedUser, LoginApi } from './authAction';
+import { hydrateAuth, loginLocal } from './authAction';
 
 
 const authSlice = createSlice({
@@ -21,25 +21,25 @@ const authSlice = createSlice({
         }
     },
     extraReducers:(builder)=>{
-        builder.addCase(LoginApi.pending,(state)=>{
+        builder.addCase(loginLocal.pending,(state)=>{
             state.isLoading = true;
         })
-        .addCase(LoginApi.fulfilled,(state,action)=>{
+        .addCase(loginLocal.fulfilled,(state,action)=>{
             state.isLoading = false;
             state.user = action.payload;
         })
-        .addCase(LoginApi.rejected,(state)=>{
+        .addCase(loginLocal.rejected,(state)=>{
             state.isLoading = false
         })
-        .addCase(currentLoggedUser.pending,(state)=>{
+        .addCase(hydrateAuth.pending,(state)=>{
             state.isLoading = true;
 
         })
-        .addCase(currentLoggedUser.fulfilled,(state,action)=>{
+        .addCase(hydrateAuth.fulfilled,(state,action)=>{
             state.isLoading = false;
             state.user = action.payload;
         })
-        .addCase(currentLoggedUser.rejected,(state)=>{
+        .addCase(hydrateAuth.rejected,(state)=>{
             state.isLoading = false
         })
     }

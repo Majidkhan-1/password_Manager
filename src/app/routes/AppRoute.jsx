@@ -1,15 +1,14 @@
-import React, { Children, useEffect } from 'react'
+import React, { useEffect } from 'react'
 import {createHashRouter,RouterProvider} from 'react-router'
 import Manager from '../../features/manager/ui/components/Manager'
 
 import Register from '../../features/auth/ui/pages/register'
 import Login from '../../features/auth/ui/pages/login'
 import AppLayout from '../Layouts/AppLayout'
-import { currentLoggedUser } from '../../features/auth/state/authAction'
+import { hydrateAuth } from '../../features/auth/state/authAction'
 import { useDispatch } from 'react-redux'
 import { PublicRoute } from './protected/publicRoute'
 import ProtectedRoute from './protected/ProtectedRoute'
-import { removePassword } from '../../features/auth/state/authSlice'
 import Admin from '../../features/manager/ui/components/pages/Admin'
 
 const AppRoute = () => {
@@ -17,12 +16,12 @@ const AppRoute = () => {
 
     useEffect(()=>{(
         ()=>{
-            dispatch(currentLoggedUser())
+            dispatch(hydrateAuth())
         }
     )()
         
         
-    },[])
+    },[dispatch])
     let router = createHashRouter([
         {       
             path:"/",

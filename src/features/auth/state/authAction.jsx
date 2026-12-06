@@ -1,28 +1,27 @@
 import {createAsyncThunk} from '@reduxjs/toolkit'
-import apiInstance from '../../../config/apiInstance'
 
-export const LoginApi = createAsyncThunk('auth/login',async(credential,ThunkApi)=>{
-   
-   try {
-     let res = await apiInstance.post("/auth/login",credential);
-     console.log(res);
-     return res.data.data;
-   } catch (error) {
-     console.log("Error in Login api:",error);
-     return ThunkApi.rejectWithValue(error)
-   }
+export const loginLocal = createAsyncThunk('auth/login', async (registeredUser) => {
+  const user = Object.fromEntries(
+    Object.entries(registeredUser).filter(
+      ([key]) => !["password", "confirmPassword", "terms"].includes(key)
+    )
+  );
+  localStorage.setItem("authUser", JSON.stringify(user));
+  return user;
 })
 
-export const currentLoggedUser = createAsyncThunk('auth/me',async(_ThunkApi)=>{
-   
-   try {
-     let res = await apiInstance.get("/auth/me");
+export const hydrateAuth = createAsyncThunk('auth/hydrate', async () => {
+  const storedAuth = localStorage.getItem("authUser");
+  if (!storedAuth) return null;
 
-     console.log(res);
-     return res.data.user;
+  const parsedAuth = JSON.parse(storedAuth);
+  if (Array.isArray(parsedAuth)) {
+    if (!localStorage.getItem("authUsers")) {
+      localStorage.setItem("authUsers", JSON.stringify(parsedAuth));
+    }
+    localStorage.removeItem("authUser");
+    return null;
+  }
 
-   } catch (error) {
-     console.log("Error in Hydrate api:",error);
-     return ThunkApi.rejectWithValue(error)
-   }
+  return parsedAuth;
 })

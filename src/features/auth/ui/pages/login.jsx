@@ -4,10 +4,10 @@ import React, { useState } from "react";
 import { Eye, EyeOff, LockKeyhole, Mail, User } from "lucide-react";
 import useAuth from "../../hook/useAuth";
 
-const Login = ({ onLogin }) => {
+const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
 
-   let {register,handleSubmit,submitLogin,errors,isSubmitting,watch,Navigate} = useAuth()
+   let {register,handleSubmit,submitLogin,errors,isSubmitting,Navigate} = useAuth()
 
  
   const inputStyle =
